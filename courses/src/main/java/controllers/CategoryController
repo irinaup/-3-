@@ -1,0 +1,30 @@
+package controllers;
+
+
+import services.CategoryService;
+import javax.ws.rs.*;
+import javax.ws.rs.core.MediaType;
+import javax.ws.rs.core.Response;
+
+
+@Path("/api/categories")
+@Produces(MediaType.APPLICATION_JSON)
+public class CategoryController {
+
+
+private final CategoryService categoryService = new CategoryService();
+
+
+@GET
+@Path("/tree")
+public Response getTree() {
+return Response.ok(categoryService.getTree()).build();
+}
+
+
+@GET
+@Path("/{id}/subcategories")
+public Response getSubcategories(@PathParam("id") Long id) {
+return Response.ok(categoryService.getSubcategories(id)).build();
+}
+}

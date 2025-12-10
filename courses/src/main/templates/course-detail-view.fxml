@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.web.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      spacing="15" padding="15">
+
+    <Label fx:id="titleLabel" style="-fx-font-size: 22px; -fx-font-weight: bold;"/>
+
+    <Label fx:id="descriptionLabel" wrapText="true"/>
+    <Label fx:id="priceLabel"/>
+    <Label fx:id="durationLabel"/>
+
+    <HBox spacing="10">
+        <Button fx:id="enrollButton" text="Записаться"/>
+        <Button fx:id="favoriteButton" text="В избранное"/>
+    </HBox>
+
+    <TabPane fx:id="tabPane">
+        <Tab text="Описание">
+            <WebView fx:id="descriptionWebView"/>
+        </Tab>
+        <Tab text="Программа">
+            <WebView fx:id="programWebView"/>
+        </Tab>
+        <Tab text="Отзывы">
+            <WebView fx:id="reviewsWebView"/>
+        </Tab>
+    </TabPane>
+
+</VBox>

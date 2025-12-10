@@ -1,0 +1,32 @@
+package controllers;
+
+
+import dto.UserUpdateRequest;
+import services.UserService;
+import javax.ws.rs.*;
+import javax.ws.rs.core.MediaType;
+import javax.ws.rs.core.Response;
+
+
+@Path("/api/users")
+@Produces(MediaType.APPLICATION_JSON)
+@Consumes(MediaType.APPLICATION_JSON)
+public class UserController {
+
+
+private final UserService userService = new UserService();
+
+
+@GET
+@Path("/me")
+public Response getMe() {
+return Response.ok(userService.getMe()).build();
+}
+
+
+@PUT
+@Path("/me")
+public Response updateMe(UserUpdateRequest request) {
+return Response.ok(userService.updateMe(request)).build();
+}
+}

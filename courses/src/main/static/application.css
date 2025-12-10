@@ -1,0 +1,112 @@
+package com.app.ui;
+
+import javafx.geometry.Insets;
+import javafx.geometry.Pos;
+import javafx.scene.Scene;
+import javafx.scene.control.*;
+import javafx.scene.layout.*;
+import javafx.scene.text.Font;
+import javafx.stage.Stage;
+import java.util.List;
+
+public class CoursePage {
+
+    private final VBox root;
+
+    public CoursePage(Stage stage, CourseData course) {
+        root = new VBox();
+        root.setPadding(new Insets(20));
+        root.setSpacing(25);
+
+        root.getChildren().add(createHeader(course));
+        root.getChildren().add(createDescriptionBlock(course.getDescription()));
+        root.getChildren().add(createProgramBlock(course.getProgramModules()));
+        root.getChildren().add(createAudienceBlock(course.getForWhom()));
+        root.getChildren().add(createRequirementsBlock(course.getRequirements()));
+        root.getChildren().add(createReviewsBlock(course.getReviews()));
+        root.getChildren().add(createSimilarBlock(course.getSimilarCourses()));
+
+        ScrollPane scrollPane = new ScrollPane(root);
+        scrollPane.setFitToWidth(true);
+
+        Scene scene = new Scene(scrollPane, 1200, 800);
+        stage.setTitle("Страница курса — " + course.getTitle());
+        stage.setScene(scene);
+        stage.show();
+    }
+
+    // ------------------------------- Header -------------------------------
+
+    private VBox createHeader(CourseData course) {
+        VBox box = new VBox();
+        box.setSpacing(10);
+
+        Label title = new Label(course.getTitle());
+        title.setFont(Font.font("Arial", 34));
+        title.setStyle("-fx-font-weight: bold;");
+
+        HBox ratingBox = new HBox();
+        ratingBox.setSpacing(10);
+
+        Label rating = new Label("★ " + course.getRating());
+        rating.setFont(Font.font(20));
+        rating.setStyle("-fx-text-fill: #FFA000;");
+
+        ratingBox.getChildren().add(rating);
+
+        HBox buttons = new HBox();
+        buttons.setSpacing(10);
+
+        Button goToCourse = new Button("Перейти к курсу");
+        goToCourse.setStyle("-fx-background-color: #2E7D32; -fx-text-fill: white; -fx-font-size: 16;");
+
+        Button favButton = new Button("В избранное ❤");
+        favButton.setStyle("-fx-background-color: #E0E0E0; -fx-font-size: 16;");
+
+        buttons.getChildren().addAll(goToCourse, favButton);
+
+        box.getChildren().addAll(title, ratingBox, buttons);
+        return box;
+    }
+
+    // ------------------------------- Description -------------------------------
+
+    private VBox createDescriptionBlock(String description) {
+        VBox box = new VBox();
+        box.setSpacing(10);
+
+        Label title = createSectionTitle("Описание курса");
+
+        Label text = new Label(description);
+        text.setWrapText(true);
+        text.setStyle("-fx-font-size: 16;");
+
+        box.getChildren().addAll(title, text);
+        return box;
+    }
+
+    // ------------------------------- Program -------------------------------
+
+    private VBox createProgramBlock(List<String> modules) {
+        VBox box = new VBox();
+        box.setSpacing(10);
+
+        Label title = createSectionTitle("Программа курса");
+
+        Accordion accordion = new Accordion();
+
+        int i = 1;
+        for (String module : modules) {
+            TitledPane pane = new TitledPane("Модуль " + i, new Label(module));
+            pane.setCollapsible(true);
+            accordion.getPanes().add(pane);
+            i++;
+        }
+
+        box.getChildren().addAll(title, accordion);
+        return box;
+    }
+
+    // ------------------------------- For Whom -------------------------------
+
+    private VBox createAudienceBlock(

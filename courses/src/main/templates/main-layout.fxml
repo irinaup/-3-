@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane fx:id="root" xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            prefWidth="1200" prefHeight="800">
+
+    <!-- Верхняя панель (навигация) -->
+    <top>
+        <ToolBar>
+            <Button text="Каталог" />
+            <Button text="Профиль" />
+            <Button text="Мои курсы" />
+            <Separator orientation="VERTICAL"/>
+
+            <TextField promptText="Поиск..." prefWidth="300"/>
+            
+            <Pane Hgrow="ALWAYS" />
+
+            <Button text="Войти" fx:id="loginButton"/>
+            <Button text="Выйти" fx:id="logoutButton"/>
+        </ToolBar>
+    </top>
+
+    <!-- Левая панель фильтров -->
+    <left>
+        <VBox spacing="10" padding="10">
+            <Label text="Фильтры"/>
+            <Separator/>
+            <Label text="Категория"/>
+            <ComboBox fx:id="categoryFilter"/>
+            <Label text="Цена"/>
+            <Slider fx:id="priceSlider" min="0" max="100000"/>
+            <Button text="Применить" />
+        </VBox>
+    </left>
+
+    <!-- Динамическая область -->
+    <center>
+        <StackPane fx:id="contentArea">
+            <!-- сюда подгружаются другие FXML -->
+        </StackPane>
+    </center>
+
+    <!-- Нижняя панель состояния -->
+    <bottom>
+        <HBox padding="10">
+            <Label fx:id="statusLabel" text="Готово"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>

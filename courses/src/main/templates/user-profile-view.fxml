@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      spacing="10" padding="20">
+
+    <Label text="Профиль пользователя" style="-fx-font-size: 20px;"/>
+
+    <TextField fx:id="nameField" promptText="Имя" />
+    <TextField fx:id="emailField" promptText="Email" />
+
+    <PasswordField fx:id="oldPasswordField" promptText="Текущий пароль"/>
+    <PasswordField fx:id="newPasswordField" promptText="Новый пароль"/>
+    <PasswordField fx:id="confirmPasswordField" promptText="Подтверждение пароля"/>
+
+    <Label fx:id="errorLabel" textFill="red" />
+
+    <Button fx:id="saveButton" text="Сохранить изменения" prefWidth="200"/>
+
+</VBox>

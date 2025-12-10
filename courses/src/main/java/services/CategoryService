@@ -1,0 +1,127 @@
+package com.example.onlinecourses.services;
+
+import com.example.onlinecourses.dto.responses.CategoryResponse;
+import com.example.onlinecourses.dto.requests.CategoryRequest;
+import com.example.onlinecourses.entities.Category;
+import com.example.onlinecourses.repositories.CategoryRepository;
+
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+
+import java.util.*;
+import java.util.stream.Collectors;
+
+@Service
+@RequiredArgsConstructor
+public class CategoryService {
+
+    private final CategoryRepository categoryRepository;
+
+    /**
+     * Получить полное дерево категорий (root → subcategories → ...)
+     */
+    public List<CategoryResponse> getCategoryTree() {
+        List<Category> allCategories = categoryRepository.findAll();
+
+        // Группируем по parent_id
+        Map<Long, List<Category>> childrenMap = allCategories.stream()
+                .filter(c -> c.getParent() != null)
+                .collect(Collectors.groupingBy(c -> c.getParent().getId()));
+
+        // Находим корневые категории
+        List<Category> rootCategories = allCategories.stream()
+                .filter(c -> c.getParent() == null)
+                .toList();
+
+        // Рекурсивно собираем дерево
+        return rootCategories.stream()
+                .map(cat -> buildCategoryTree(cat, childrenMap))
+                .toList();
+    }
+
+    /**
+     * Рекурсивный метод для построения одной ветки дерева
+     */
+    private CategoryResponse buildCategoryTree(Category category,
+                                               Map<Long, List<Category>> childrenMap) {
+
+        CategoryResponse response = new CategoryResponse();
+        response.setId(category.getId());
+        response.setName(category.getName());
+
+        List<Category> children = childrenMap.getOrDefault(category.getId(), Collections.emptyList());
+
+        List<CategoryResponse> childResponses = children.stream()
+                .map(child -> buildCategoryTree(child, childrenMap))
+                .toList();
+
+        response.setSubcategories(childResponses);
+        return response;
+    }
+
+    /**
+     * Получить подкатегории одной категории
+     */
+    public List<CategoryResponse> getSubcategories(Long parentId) {
+        List<Category> subcategories = categoryRepository.findByParentId(parentId);
+
+        return subcategories.stream()
+                .map(this::toResponse)
+                .toList();
+    }
+
+    /**
+     * Создать категорию
+     */
+    public CategoryResponse create(CategoryRequest request) {
+        Category category = new Category();
+        category.setName(request.getName());
+
+        if (request.getParentId() != null) {
+            Category parent = categoryRepository.findById(request.getParentId())
+                    .orElseThrow(() -> new RuntimeException("Parent category not found"));
+            category.setParent(parent);
+        }
+
+        return toResponse(categoryRepository.save(category));
+    }
+
+    /**
+     * Обновить категорию
+     */
+    public CategoryResponse update(Long id, CategoryRequest request) {
+        Category category = categoryRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Category not found"));
+
+        category.setName(request.getName());
+
+        if (request.getParentId() != null) {
+            Category parent = categoryRepository.findById(request.getParentId())
+                    .orElseThrow(() -> new RuntimeException("Parent not found"));
+            category.setParent(parent);
+        }
+
+        return toResponse(categoryRepository.save(category));
+    }
+
+    /**
+     * Удалить категорию
+     */
+    public void delete(Long id) {
+        if (!categoryRepository.existsById(id)) {
+            throw new RuntimeException("Category not found");
+        }
+        categoryRepository.deleteById(id);
+    }
+
+    /**
+     * Конвертация в DTO
+     */
+    private CategoryResponse toResponse(Category category) {
+        CategoryResponse response = new CategoryResponse();
+        response.setId(category.getId());
+        response.setName(category.getName());
+        response.setSubcategories(Collections.emptyList());
+        return response;
+    }
+}
